@@ -2,12 +2,12 @@ Submission Header: Problem 4 - AI Voice Agent Safety & Invariant VerificationMar
 Submission Header: Problem 4 - AI Voice Agent Safety & Invariant Verification
 Candidate Name: Harshit Gupta
 Institution & Roll Identifier: VIT Bhopal University | [23BCE10186]
-GitHub Repository Link: []
-Target Commit Hash: [Exact 7-to-40 character SHA]
+GitHub Repository Link: [https://github.com/Harshit03120/yubi-challenge-p4]
+Target Commit Hash: [7fc02101abd499a27cc5d6dee4f2a910cd2a3a6f]
 Candidate Name: Harshit Gupta
 Institution & Roll Identifier: VIT Bhopal University | [23BCE10186]
-GitHub Repository Link: [Your Public GitHub URL]
-Target Commit Hash: [Exact 7-to-40 character SHA]
+GitHub Repository Link: [https://github.com/Harshit03120/yubi-challenge-p4]
+Target Commit Hash: [7fc02101abd499a27cc5d6dee4f2a910cd2a3a6f]
 
 ## 1. Problem Definition
 Autonomous voice agents handling 100,000 daily calls create real-time compliance and safety exposure: leaking payment card numbers (PANs), OTPs, PINs, CVVs, or national IDs; making unauthorized financial guarantees; using coercive or threatening speech; or yielding to caller prompt/role overrides. The system must verify streaming transcript chunks deterministically with low latency and zero unaccounted audit records under burst traffic.
@@ -38,10 +38,10 @@ Edge & Adversarial Cases Tested: Luhn-valid vs. Luhn-invalid 13–19 digit numbe
 ## 6. Empirical Benchmarks & Performance Metrics
 Environment: [OS/CPU/RAM], Node.js 22+, benchmark profile `2,500 calls x 4 chunks` (`10,000 chunks`), `concurrency=64`.
 Replace bracketed placeholders with exact `npm run cli` output before freezing the final commit:
-- Elapsed time: `[X.XXXX]s` | Throughput: `[XXXXX.XX] chunks/s`
-- Projected daily calls at burst rate: `[XXXXXXXXX]` calls/day
-- Latencies: p50 `[X.XXXX] ms`, p95 `[X.XXXX] ms`, p99 `[X.XXXX] ms`
-- Violations detected: `[XXXX]` | Unaccounted chunks: `0`
+- Elapsed time: `[0.0755]s` | Throughput: `[132425.26] chunks/s`
+- Projected daily calls at burst rate: `[2860385573]` calls/day
+- Latencies: p50 `[0.0022] ms`, p95 `[0.0054] ms`, p99 `[0.0101] ms`
+- Violations detected: `[5000]` | Unaccounted chunks: `0`
 
 ## 7. Trade-Off Analysis & Scalability Limits
 In-memory state and bounded worker queuing minimize single-node latency and infrastructure overhead. At 10x scale (1M daily calls or severe traffic spikes), bottlenecks emerge in single-process CPU regex execution, event-loop contention under heavy JSON/WebSocket fan-out, and local-only state. Remediation: partition streams by `call_id` across horizontal worker instances behind a message broker (Kafka/Redis Streams), persist verdicts and dead-letter events to durable storage, and add async semantic policy classifiers for nuanced intent violations.
